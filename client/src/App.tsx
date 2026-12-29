@@ -69,9 +69,9 @@ function Hero() {
         <div className="role">Software Engineer</div>
         <h1>Chris Ray</h1>
         <p>
-          Computer Science graduate from Kansas State University with experience
-          in web development, specializing in React, TypeScript, and Vue.js.
-          Seeking challenging software engineering opportunities.
+          Software Engineer building full-stack applications with C#/.NET, SQL
+          Server, React, and Vue.js. Focused on shipping reliable production
+          features, optimizing performance, and collaborating across teams.
         </p>
         <div className="actions">
           <Link className="primary" to="/about">
@@ -144,8 +144,11 @@ export default function App() {
       </main>
 
       <footer className="wrap">
-        © 2025 Chris Ray. All rights reserved.
+        © 2026 Chris Ray. All rights reserved.
         <div>
+          <a download="Chris_Ray_Resume.pdf" href="/Chris_Ray_Resume.pdf">
+            Resume
+          </a>
           <a href={siteConfig.links.github}>GitHub</a>
           <a href={siteConfig.links.linkedin}>LinkedIn</a>
         </div>

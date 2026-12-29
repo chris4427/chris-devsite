@@ -1,3 +1,5 @@
+import { Download } from "lucide-react";
+
 export default function AboutPage() {
   return (
     <section className="about">
@@ -13,17 +15,22 @@ export default function AboutPage() {
           />
           <div>
             <h1>Chris Ray</h1>
-            <p>Software Engineer</p>
+            <p>Software Engineer at Netsmart</p>
             <p>
-              Detail-oriented Computer Science student with experience in
-              full-stack development, specializing in modern JavaScript
-              frameworks and RESTful API design. Proven ability to contribute in
-              Agile teams through internships and academic projects, with
-              hands-on experience using React, Vue.js, Express.js, and
-              PostgreSQL. Strong leadership background through Hack K-State and
-              ACM, with a passion for building reliable software and supporting
-              collaborative technical communities.
+              Software Engineer experienced in developing full-stack
+              applications using C#/.NET, SQL Server, React, and Vue.js. Skilled
+              in building production features, resolving complex issues, and
+              collaborating with cross-functional teams to deliver reliable
+              solutions.
             </p>
+            <a
+              className="resume-btn"
+              download="Chris_Ray_Resume.pdf"
+              href="/Chris_Ray_Resume.pdf"
+            >
+              <Download />
+              Download resume
+            </a>
           </div>
         </section>
 
@@ -34,23 +41,58 @@ export default function AboutPage() {
           </div>
 
           <div>
+            <h3>Software Engineer</h3>
+            <p>Netsmart</p>
+            <p>September 2025 – Present</p>
+            <ul>
+              <li>
+                Develop and enhance customer-facing features for a geriatric
+                healthcare EHR platform using C#/.NET Framework, Vue.js, and SQL
+                Server, supporting regulatory requirements and provider
+                workflows.
+              </li>
+              <li>
+                Played a key role in resolving critical software defects
+                impacting submissions for 20+ clients during a time-sensitive
+                regulatory deadline, collaborating with engineering and support
+                teams to ensure successful completion.
+              </li>
+              <li>
+                Optimize SQL Server stored procedures to significantly improve
+                application performance, reducing execution times from
+                approximately 30 seconds to under 2 seconds for critical
+                healthcare workflows.
+              </li>
+              <li>
+                Create SQL scripts to identify and correct customer data issues,
+                ensuring data accuracy and integrity.
+              </li>
+              <li>
+                Mentor a new team member by providing technical guidance and
+                support during onboarding.
+              </li>
+            </ul>
+          </div>
+
+          <div>
             <h3>Student Software Engineer</h3>
             <p>Kansas State University • Manhattan, KS</p>
             <p>August 2024 – May 2025</p>
             <ul>
               <li>
-                Contributed to a 4-person Agile development team to develop a
-                web application for managing the K-State Cyber-Pipeline program.
+                Developed a full-stack web application with a 4-person Agile
+                team to manage the K-State Cyber-Pipeline program.
               </li>
               <li>
-                Built and tested over 15 front-end components using Vue.js and
+                Created and tested over 15 front-end components using Vue.js and
                 the Vitest testing library.
               </li>
               <li>
-                Built REST APIs with Express.js and PostgreSQL to handle CRUD
-                operations for 11 different entities, including cohorts,
-                students, teachers, and profiles, enabling seamless data
-                interaction from the back-end to the front-end Pinia stores.
+                Built REST API endpoints with Express.js and PostgreSQL to
+                handle CRUD operations for 11 different entities, including
+                cohorts, students, teachers, and profiles, enabling seamless
+                data interaction from the back-end to the front-end Pinia
+                stores.
               </li>
             </ul>
           </div>
@@ -61,11 +103,9 @@ export default function AboutPage() {
             <p>May 2023 – August 2023</p>
             <ul>
               <li>
-                Collaborated as part of a 6-person development team following
-                Agile practices using Azure DevOps for sprint planning and
-                progress tracking to modernize and enhance the company’s website
-                with React and TypeScript, improving both visual design and
-                functionality.
+                Contributed to the modernization and redesign of a permit
+                management web application used by field employees, improving
+                the application’s user experience and functionality.
               </li>
               <li>
                 Implemented approximately five permit-related desktop views,
@@ -73,9 +113,9 @@ export default function AboutPage() {
                 Form and Material UI components.
               </li>
               <li>
-                Engaged in cross-team intern sessions via Microsoft Teams,
-                collaborating with over 17 interns to share project updates and
-                foster teamwork.
+                Presented project progress and technical demonstrations to
+                engineering teams throughout the internship, communicating
+                implementation details and project milestones.
               </li>
             </ul>
           </div>
@@ -83,40 +123,32 @@ export default function AboutPage() {
 
         <section>
           <div>
-            <h2>Projects</h2>
+            <h2>Awards</h2>
           </div>
 
-          <h3>Mock Library SQL Project</h3>
-          <ul>
-            <li>
-              Created a UI for a mock library using XAML in a C# .NET desktop
-              application, consisting of around 10 components.
-            </li>
-            <li>
-              Wrote and optimized 9 SQL queries to manage and retrieve mock
-              data.
-            </li>
-            <li>
-              Led front-end and core database development, including search and
-              CRUD operations for patrons; gained hands-on experience with SQL
-              and C# .NET in a team setting.
-            </li>
-          </ul>
-          <h3>Neo4j Fundamentals</h3>
-          <ul>
-            <li>
-              Earned certificates in four Neo4j courses: Cypher Fundamentals,
-              CSV Data Import, Graph Data Modeling, and Neo4j Fundamentals.
-            </li>
-            <li>
-              Completed a course on the fundamentals of creating a NEO4j graph
-              database, learning when to use one and how to construct one.
-            </li>
-            <li>
-              Learned the basics of the cypher querying language, such as
-              creating, retrieving, and editing nodes and connections.
-            </li>
-          </ul>
+          <div>
+            <h3>IP Nexus Top Performance</h3>
+            <p>Netsmart</p>
+            <ul>
+              <li>
+                Recognized as a top quarterly performer for contributions to
+                critical client submissions and software improvements.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <div>
+            <h2>Education</h2>
+          </div>
+
+          <div>
+            <h3>Bachelor of Science in Computer Science</h3>
+            <p>
+              Minor in Business • Kansas State University • Manhattan, KS • 2025
+            </p>
+          </div>
         </section>
 
         <section>
@@ -125,44 +157,37 @@ export default function AboutPage() {
             <p>Leadership & Organizations</p>
           </div>
 
-          <h3>President - Hack K-State</h3>
-          <p>March 2022 - May 2024</p>
-          <ul>
-            <li>
-              Managed outreach and logistics for Hack K-State’s annual
-              hackathon, securing 5 sponsors and coordinating participation of
-              over 200 attendees.
-            </li>
-            <li>
-              Led an 8-person planning team, delegating tasks and tracking
-              deadlines to ensure successful event execution.
-            </li>
-            <li>
-              Utilized a dashboard to monitor participant registrations and
-              responses, enabling data-driven decisions to improve event
-              planning and outreach efforts.
-            </li>
-          </ul>
-          <h3>Open House Chair - ACM</h3>
-          <p>May 2022 - May 2024</p>
-          <ul>
-            <li>
-              Designed and assembled 4 interactive displays for the Computer
-              Science and Cybersecurity majors, while coordinating outreach to 5
-              additional student clubs to participate and enhance their
-              presentations.
-            </li>
-            <li>
-              Oversaw scheduling for approximately 20 volunteers, ensuring
-              consistent booth coverage throughout the day and smooth event
-              operations.
-            </li>
-            <li>
-              Collaborated with faculty and ACM leadership, gathered post-event
-              feedback, and organized reusable templates and materials for
-              future chairs.
-            </li>
-          </ul>
+          <div>
+            <h3>President – Hack K-State</h3>
+            <p>Kansas State University • March 2022 – May 2024</p>
+            <ul>
+              <li>
+                Managed outreach and logistics for Hack K-State’s annual
+                hackathon, securing 5 sponsors and coordinating participation of
+                over 200 attendees.
+              </li>
+              <li>
+                Led an 8-person planning team, delegating tasks and tracking
+                deadlines to ensure successful event execution.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Open House Chair – ACM</h3>
+            <p>Kansas State University • May 2022 – May 2024</p>
+            <ul>
+              <li>
+                Coordinated 20 volunteers to design interactive demonstrations
+                to showcase Computer Science and Cybersecurity programs.
+              </li>
+              <li>
+                Collaborated with faculty and ACM leadership, gathered
+                post-event feedback, and organized reusable templates and
+                materials for future chairs.
+              </li>
+            </ul>
+          </div>
         </section>
 
         <section>
@@ -173,34 +198,25 @@ export default function AboutPage() {
 
           <div className="skills">
             <div>
-              <h4>Tools & Platforms</h4>
+              <h4>Languages</h4>
               <ul>
-                <li>GitHub</li>
-                <li>Visual Studio Code</li>
-                <li>Microsoft Teams</li>
-                <li>Azure DevOps</li>
+                <li>C#</li>
+                <li>TypeScript</li>
+                <li>JavaScript</li>
+                <li>SQL</li>
+                <li>Python</li>
               </ul>
             </div>
             <div>
-              <h4>Languages & Frameworks</h4>
-              <div>
-                <ul>
-                  <li>TypeScript</li>
-                  <li>React</li>
-                  <li>Vue</li>
-                  <li>Python</li>
-                  <li>SQL</li>
-                  <li>C#</li>
-                </ul>
-                <ul>
-                  <li>C</li>
-                  <li>C++</li>
-                  <li>Cypher</li>
-                  <li>Razor Pages</li>
-                  <li>Vitest</li>
-                  <li>Neo4j</li>
-                </ul>
-              </div>
+              <h4>Frameworks & Libraries</h4>
+              <ul>
+                <li>.NET</li>
+                <li>React</li>
+                <li>Vue.js</li>
+                <li>Express.js</li>
+                <li>Material UI</li>
+                <li>Vitest</li>
+              </ul>
             </div>
           </div>
         </section>
