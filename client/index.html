@@ -6,7 +6,10 @@
     <link rel="icon" type="image/svg+xml" href="/pines.svg" />
 
     <link rel="preload" as="image" href="/forest.webp" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta
       name="description"
       content="Chris Ray's personal website showcasing projects, experience, and resume."
@@ -30,7 +33,32 @@
 
     <!-- Apple/iOS support -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta id="theme-color-meta" name="theme-color" content="#fff4de" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta id="theme-color-meta" name="theme-color" content="#faf7ed" />
+    <style>
+      html {
+        --paper: #faf7ed;
+        color-scheme: light;
+        background: var(--paper);
+      }
+      html[data-theme="dark"] {
+        --paper: #102b26;
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      // Set the browser chrome before the first paint, including on a dark reload.
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") === "dark" ? "dark" : "light";
+      document.getElementById("theme-color-meta").content = getComputedStyle(
+        document.documentElement,
+      )
+        .getPropertyValue("--paper")
+        .trim();
+    </script>
   </head>
 
   <body>

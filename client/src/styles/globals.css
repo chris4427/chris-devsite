@@ -8,7 +8,7 @@ body {
     sans-serif;
 }
 #root > div {
-  --paper: #faf7ed;
+  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
   --ink: #143d32;
   --copy: #364d43;
   --rule: #214e382e;
@@ -20,14 +20,12 @@ body {
   display: flex;
   flex-direction: column;
 }
-#root > [data-theme="dark"] {
-  --paper: #102b26;
+[data-theme="dark"] #root > div {
   --ink: #fff1d6;
   --copy: #e1e3d3;
   --accent: #ffd090;
   --chip: #28473c;
   --rule: #ffffff38;
-  color-scheme: dark;
 }
 main {
   flex: 1;
@@ -110,7 +108,7 @@ header {
 }
 .home header {
   position: absolute;
-  inset: 0 0 auto;
+  inset: env(safe-area-inset-top, 0px) 0 auto;
 }
 .brand {
   font-size: 26px;
@@ -158,21 +156,26 @@ nav [aria-current]:after {
 #root > div {
   isolation: isolate;
 }
-.forest,
+/* The browser toolbar can collapse while scrolling. Keep the entire painting
+   on one stable surface and let the viewport reveal its lower edge. */
+.forest {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--paper);
+}
 .landscape,
 .forest canvas {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-}
-.forest {
-  z-index: -1;
-  background: linear-gradient(110deg, var(--paper) 24%, #ebdeb6);
 }
 .landscape {
-  background: url(/forest.webp) right center / max(119vw, 162svh) 100% no-repeat;
+  background: url(/forest.webp) right center / max(119vw, 162lvh) 100% no-repeat;
   mask-image: linear-gradient(
     94deg,
     transparent 12%,
@@ -181,12 +184,17 @@ nav [aria-current]:after {
     black 69%
   );
 }
-[data-theme="dark"] .forest {
-  background: var(--paper);
-}
 [data-theme="dark"] .landscape {
-  filter: brightness(0.52) saturate(0.74);
-  mask-image: linear-gradient(95deg, transparent 22%, #0001 46%, black 72%);
+  filter: brightness(0.72) saturate(0.85);
+}
+#root::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--paper);
+  pointer-events: none;
+  z-index: 4;
 }
 [data-theme="dark"] .brand img {
   filter: brightness(0) invert(0.93);
@@ -490,13 +498,10 @@ footer.wrap {
   .intro p {
     max-width: 55vw;
   }
-  .landscape,
-  [data-theme="dark"] .landscape {
+  .landscape {
     mask-image: linear-gradient(95deg, transparent, #0002 62%, black 90%);
   }
-  .forest {
-    background: var(--paper);
-  }
+
   .hero {
     min-height: 660px;
   }
@@ -550,36 +555,13 @@ footer.wrap {
     margin: 0 auto;
   }
 
-  .landscape,
-  [data-theme="dark"] .landscape {
-    background-size: auto 100%;
-    background-position: 83% center;
-    mask-image: linear-gradient(
-      90deg,
-      transparent 20%,
-      #0001 74%,
-      #0002 90%,
-      #0006
-    );
-  }
-  .forest {
-    z-index: auto;
-    background: none;
-  }
   .landscape {
-    z-index: -2;
+    background-size: auto 100%;
+    background-position: 92% center;
+    mask-image: linear-gradient(90deg, #0001, #0002 56%, #0003 83%, #000a);
   }
   .forest canvas {
-    z-index: 1;
     opacity: 0.72;
-  }
-  .intro,
-  .listing,
-  .story,
-  .about,
-  footer {
-    position: relative;
-    z-index: 2;
   }
   .home #projects {
     padding-top: 22px;

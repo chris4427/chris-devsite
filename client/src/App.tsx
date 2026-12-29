@@ -93,15 +93,12 @@ function Hero() {
 
 export default function App() {
   const [dark, setDark] = useState(
-    () => localStorage.getItem("theme") === "dark",
+    () => document.documentElement.dataset.theme === "dark",
   );
   const home = useLocation().pathname === "/";
 
   return (
-    <div
-      className={home ? "home" : "inner"}
-      data-theme={dark ? "dark" : "light"}
-    >
+    <div className={home ? "home" : "inner"}>
       <div aria-hidden="true" className="forest">
         <div className="landscape" />
         <Leaves />
@@ -110,7 +107,16 @@ export default function App() {
       <Header
         dark={dark}
         toggle={() => {
-          localStorage.setItem("theme", dark ? "light" : "dark");
+          const theme = dark ? "light" : "dark";
+          const root = document.documentElement;
+
+          root.dataset.theme = theme;
+          document.querySelector<HTMLMetaElement>(
+            "#theme-color-meta",
+          )!.content = getComputedStyle(root)
+            .getPropertyValue("--paper")
+            .trim();
+          localStorage.setItem("theme", theme);
           setDark(!dark);
         }}
       />
