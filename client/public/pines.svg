@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 42" fill="#184435">
+<path id="pine" d="M22 0l-8 14 4-1-8 12 6-2-10 13 14-2v7h4v-7l14 2-10-13 6 2-8-12 4 1z"/>
+<use href="#pine" transform="translate(23 12) scale(.67)"/>
+<use href="#pine" transform="translate(-4 19) scale(.5)"/>
+</svg>

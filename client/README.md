@@ -1,50 +1,7 @@
-# Vite & HeroUI Template
+# Chris Ray portfolio
 
-This is a template for creating applications using Vite and HeroUI (v2).
+Run `npm ci` and `npm run dev` in this directory. Run `npm run build` for a static build in `dist`. The host must serve index.html on client-side routes.
 
-[Try it on CodeSandbox](https://githubbox.com/frontio-ai/vite-template)
+Without VITE_API_URL the site reads the repository's projects and article from src/api/content.json. Set VITE_API_URL to the Express origin (without a trailing slash) to load updates from the API at build-configured URLs. Set it to an empty string for same-origin requests through the local Vite proxy. The snapshot also covers transient API outages.
 
-## Technologies Used
-
-- [Vite](https://vitejs.dev/guide/)
-- [HeroUI](https://heroui.com)
-- [Tailwind CSS](https://tailwindcss.com)
-- [Tailwind Variants](https://tailwind-variants.org)
-- [TypeScript](https://www.typescriptlang.org)
-- [Framer Motion](https://www.framer.com/motion)
-
-## How to Use
-
-To clone the project, run the following command:
-
-```bash
-git clone https://github.com/frontio-ai/vite-template.git
-```
-
-### Install dependencies
-
-You can use one of them `npm`, `yarn`, `pnpm`, `bun`, Example using `npm`:
-
-```bash
-npm install
-```
-
-### Run the development server
-
-```bash
-npm run dev
-```
-
-### Setup pnpm (optional)
-
-If you are using `pnpm`, you need to add the following code to your `.npmrc` file:
-
-```bash
-public-hoist-pattern[]=*@heroui/*
-```
-
-After modifying the `.npmrc` file, you need to run `pnpm install` again to ensure that the dependencies are installed correctly.
-
-## License
-
-Licensed under the [MIT license](https://github.com/frontio-ai/vite-template/blob/main/LICENSE).
+The forest artwork lives in public/forest.webp and public/sprig.svg. The canvas effect in src/components/Leaves.tsx responds to clicks and taps, and traces project symbols on hover and keyboard focus. Motion respects the system reduced-motion preference.
