@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -11,6 +12,16 @@ import {
 
 import fallback from "@/api/content.json";
 import { getAllProjects, getAllPosts, getPostById } from "@/api/content";
+
+function projectLink(value: string) {
+  try {
+    const url = new URL(value);
+
+    return url.protocol === "https:" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 const date = (value: string) =>
   new Date(value).toLocaleDateString("en-US", {
@@ -67,12 +78,17 @@ export function Projects({ home = false }) {
         {data
           ? data.slice(0, home ? 3 : undefined).map((project, i) => {
               const Icon = [Network, Database, Store][i % 3];
+              const demo = projectLink(project.demo);
 
               return (
                 <article key={project.id} data-project={i % 3}>
                   <Icon className="symbol" />
                   <h3>
-                    <a href={project.github} rel="noreferrer" target="_blank">
+                    <a
+                      href={projectLink(project.github)}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
                       {project.title}
                       <ArrowUpRight />
                     </a>
@@ -83,8 +99,8 @@ export function Projects({ home = false }) {
                       <span key={lang}>{lang.trim()}</span>
                     ))}
                   </div>
-                  {project.demo && project.demo !== "n/a" && (
-                    <a className="demo" href={project.demo}>
+                  {demo && (
+                    <a className="demo" href={demo}>
                       Live demo ↗
                     </a>
                   )}
@@ -152,7 +168,44 @@ export function Post() {
           <h1>{data.title}</h1>
           <time>{date(data.date)}</time>
 
-          <div dangerouslySetInnerHTML={{ __html: data.content }} />
+          <div
+            dangerouslySetInnerHTML={{
+              __html: DOMPurify.sanitize(data.content, {
+                ALLOWED_TAGS: [
+                  "p",
+                  "div",
+                  "strong",
+                  "em",
+                  "a",
+                  "ul",
+                  "ol",
+                  "li",
+                  "h2",
+                  "h3",
+                  "h4",
+                  "blockquote",
+                  "pre",
+                  "code",
+                  "img",
+                  "span",
+                  "br",
+                  "hr",
+                  "b",
+                  "i",
+                  "figure",
+                  "figcaption",
+                  "table",
+                  "thead",
+                  "tbody",
+                  "tr",
+                  "td",
+                  "th",
+                ],
+                ALLOWED_ATTR: ["href", "src", "alt", "title", "class"],
+                ALLOW_DATA_ATTR: false,
+              }),
+            }}
+          />
         </>
       ) : (
         <p>{isLoading ? "Loading…" : "Post unavailable."}</p>

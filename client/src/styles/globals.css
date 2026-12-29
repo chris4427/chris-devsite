@@ -8,7 +8,6 @@ body {
     sans-serif;
 }
 #root > div {
-  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
   --ink: #143d32;
   --copy: #364d43;
   --rule: #214e382e;
@@ -108,7 +107,7 @@ header {
 }
 .home header {
   position: absolute;
-  inset: env(safe-area-inset-top, 0px) 0 auto;
+  inset: 0 0 auto;
 }
 .brand {
   font-size: 26px;
@@ -186,15 +185,6 @@ nav [aria-current]:after {
 }
 [data-theme="dark"] .landscape {
   filter: brightness(0.72) saturate(0.85);
-}
-#root::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px);
-  background: var(--paper);
-  pointer-events: none;
-  z-index: 4;
 }
 [data-theme="dark"] .brand img {
   filter: brightness(0) invert(0.93);
