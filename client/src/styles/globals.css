@@ -538,7 +538,7 @@ footer.wrap {
     gap: 12px;
   }
   .hero {
-    padding: 104px 0 max(250px, 60vw);
+    padding: 104px 0 40px;
     min-height: 0;
   }
 
@@ -562,38 +562,6 @@ footer.wrap {
       #0006
     );
   }
-  .home .hero {
-    position: relative;
-    align-items: start;
-    min-height: min(96svh, 960px);
-    padding-bottom: clamp(260px, 36svh, 420px);
-  }
-  .home .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--paper);
-    mask-image: linear-gradient(black 55%, transparent 95%);
-    z-index: -1;
-  }
-  .home .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url(/forest.webp) right bottom / max(155%, 110svh) auto
-      no-repeat;
-    mask-image: linear-gradient(
-      to top,
-      transparent,
-      black 10%,
-      black min(23svh, 32vw),
-      transparent min(44svh, 68vw)
-    );
-    z-index: -1;
-  }
-  [data-theme="dark"] .hero::after {
-    filter: brightness(0.55);
-  }
   .forest {
     z-index: auto;
     background: none;
@@ -612,10 +580,6 @@ footer.wrap {
   footer {
     position: relative;
     z-index: 2;
-  }
-  .hero::after,
-  .hero::before {
-    pointer-events: none;
   }
   .home #projects {
     padding-top: 22px;
