@@ -5,7 +5,7 @@
 
     <link rel="icon" type="image/svg+xml" href="/pines.svg" />
 
-    <link rel="preload" as="image" href="/forest.webp" />
+    <link id="forest-preload" rel="preload" as="image" href="/forest.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -44,8 +44,12 @@
     </style>
     <script>
       // Set the browser chrome before the first paint, including on a dark reload.
-      document.documentElement.dataset.theme =
+      const initialTheme =
         localStorage.getItem("theme") === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = initialTheme;
+      if (initialTheme === "dark") {
+        document.getElementById("forest-preload").href = "/forest-dark.webp";
+      }
       document.getElementById("theme-color-meta").content = getComputedStyle(
         document.documentElement,
       )

@@ -184,7 +184,7 @@ nav [aria-current]:after {
   );
 }
 [data-theme="dark"] .landscape {
-  filter: brightness(0.72) saturate(0.85);
+  background-image: url(/forest-dark.webp);
 }
 [data-theme="dark"] .brand img {
   filter: brightness(0) invert(0.93);

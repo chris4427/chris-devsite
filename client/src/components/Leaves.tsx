@@ -6,7 +6,8 @@ const outlines = [
   "M50 24 Q30 10 4 17 V79 Q29 72 50 86 Q71 72 96 79 V17 Q70 10 50 24 V86 M14 33 Q25 29 40 36 M60 36 Q75 29 86 33",
   "M4 67 H96 Q90 80 82 80 H18 Q10 80 4 67 M9 60 Q9 25 50 25 Q91 25 91 60 Z M50 25 V18 M45 17 H55 M25 48 Q29 41 36 40",
 ];
-const colors = ["#cd722f", "#ecad38", "#a6a23e", "#648342", "#305733"];
+const lightColors = ["#cd722f", "#ecad38", "#a6a23e", "#648342", "#305733"];
+const darkColors = ["#d94e2a", "#e87a24", "#f0b43c", "#b83622", "#c97a35"];
 const count = 90;
 const blade = new Path2D("M-12 0Q-6 -10 4 -5L12 -2Q4 9 -12 0");
 const fold = new Path2D("M-12 0Q0 -1 12 -2Q4 9 -12 0");
@@ -41,7 +42,7 @@ export default function Leaves() {
       y: Math.random(),
       phase: Math.random() * Math.PI * 2,
       scale: 0.38 + Math.random() ** 2 * 0.95,
-      color: colors[i % colors.length],
+      colorIndex: i % lightColors.length,
     }));
     const shapes = new Map<string, ReturnType<typeof trace>>();
     let target: ReturnType<typeof trace> | undefined;
@@ -100,6 +101,9 @@ export default function Leaves() {
       const drifting = w <= 720 ? 13 : 26;
       const total = fit ? count : gust ? 64 : drifting;
 
+      const dark = document.documentElement.dataset.theme === "dark";
+      const palette = dark ? darkColors : lightColors;
+
       for (let i = 0; i < total; i++) {
         const l = leaves[i];
         const a = l.phase + t * (0.7 + l.scale * 0.4);
@@ -142,7 +146,9 @@ export default function Leaves() {
 
         ctx.scale(scale, scale * (Math.cos(a * 1.6) * (1 - fit) + fit * 0.79));
         ctx.fillStyle =
-          fit > 0.65 ? ["#fff3b0", "#ffcc52", "#f5e599"][i % 3] : l.color;
+          fit > 0.65
+            ? ["#fff3b0", "#ffcc52", "#f5e599"][i % 3]
+            : palette[l.colorIndex];
         ctx.fill(blade);
         ctx.fillStyle = "#321b0c44";
         ctx.fill(fold);
