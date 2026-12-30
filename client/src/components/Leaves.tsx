@@ -147,7 +147,9 @@ export default function Leaves() {
         ctx.scale(scale, scale * (Math.cos(a * 1.6) * (1 - fit) + fit * 0.79));
         ctx.fillStyle =
           fit > 0.65
-            ? ["#fff3b0", "#ffcc52", "#f5e599"][i % 3]
+            ? (dark
+                ? ["#ffd090", "#f08c3a", "#e85d35"]
+                : ["#fff3b0", "#ffcc52", "#f5e599"])[i % 3]
             : palette[l.colorIndex];
         ctx.fill(blade);
         ctx.fillStyle = "#321b0c44";

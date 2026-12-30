@@ -714,7 +714,8 @@ footer.wrap {
 }
 [data-theme="dark"]
   :is(.grid article, .post, .about section + section)::before {
-  filter: brightness(1.9);
+  background-image: url(/sprig-dark.svg);
+  opacity: 0.92;
 }
 @media (prefers-reduced-motion: no-preference) {
   .grid article::before,
